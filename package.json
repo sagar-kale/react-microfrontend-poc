@@ -1,0 +1,27 @@
+{
+  "name": "react-microfronend-poc",
+  "version": "1.0.0",
+  "description": "React Micro-Frontend POC with Independent React Versions (18 & 17)",
+  "private": true,
+  "workspaces": [
+    "host",
+    "remote"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:host\" \"npm:dev:remote\"",
+    "dev:host": "cd host && npm run dev",
+    "dev:remote": "cd remote && npm run dev",
+    "build": "npm -w host run build && npm -w remote run build",
+    "build:host": "npm -w host run build",
+    "build:remote": "npm -w remote run build",
+    "type-check": "npm -w host run type-check && npm -w remote run type-check",
+    "preview": "npm -w host run preview"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}
